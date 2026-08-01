@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sunny Ocean Coast Car AutoBody Repairs — Damage Matrix Form</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f4f6f8;
+            color: #333;
+            padding: 20px;
+        }
+
+        .form-card {
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border: 1px solid #ccc;
+        }
+
+        h1,
+        h2 {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        input,
+        select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        fieldset {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+
+        legend {
+            font-weight: bold;
+            padding: 0 5px;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .summary-zone {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e0f2fe;
+            border: 1px solid #bae6fd;
+            display: none;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 15px;
+            overflow-x: auto;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-card">
+        <h1>Sunny Ocean Coast Car AutoBody Repairs</h1>
+
+        <form id="pdrForm">
+            <h2>Vehicle Profile</h2>
+            <div class="row">
+                <div class="col">
+                    <label>Year *</label>
+                    <input type="number" id="v-year" required min="1900" max="2027" placeholder="e.g. 2022">
+                </div>
+                <div class="col">
+                    <label>Make *</label>
+                    <input type="text" id="v-make" required placeholder="e.g. Toyota">
+                </div>
+                <div class="col">
+                    <label>Model *</label>
+                    <input type="text" id="v-model" required placeholder="e.g. Camry">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col" style="flex: 2;">
+                    <label>VIN (Optional)</label>
+                    <input type="text" id="v-vin" placeholder="17-digit string">
+                </div>
+                <div class="col">
+                    <label>Color *</label>
+                    <input type="text" id="v-color" required placeholder="e.g. Silver">
+                </div>
+            </div>
+
+            <h2>Damage Report</h2>
+
+            <fieldset class="panel-section">
+                <legend>Panel Section 1</legend>
+                <div class="row">
+                    <div class="col" style="flex: 2;">
+                        <label>Panel Target *</label>
+                        <select class="p-name" required>
+                            <option value="Hood" selected>Hood</option>
+                            <option value="Roof">Roof</option>
+                            <option value="Left Front Door">Left Front Door</option>
+                            <option value="Right Front Door">Right Front Door</option>
+                            <option value="Left Rear Door">Left Rear Door</option>
+                            <option value="Right Rear Door">Right Rear Door</option>
+                            <option value="Trunk/Deck Lid">Trunk/Deck Lid</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label>Dent Count (1-100) *</label>
+                        <input type="number" class="p-count" min="1" max="100" required placeholder="1-100">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <label>Average Size *</label>
+                        <select class="p-size" required>
+                            <option value="Small">Small</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Large">Large</option>
+                            <option value="Oversized">Oversized</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label>Severity *</label>
+                        <select class="p-severity" required>
+                            <option value="Light">Light</option>
+                            <option value="Moderate" selected>Moderate</option>
+                            <option value="Heavy">Heavy</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="panel-section">
+                <legend>Panel Section 2</legend>
+                <div class="row">
+                    <div class="col" style="flex: 2;">
+                        <label>Panel Target *</label>
+                        <select class="p-name" required>
+                            <option value="Hood">Hood</option>
+                            <option value="Roof" selected>Roof</option>
+                            <option value="Left Front Door">Left Front Door</option>
+                            <option value="Right Front Door">Right Front Door</option>
+                            <option value="Left Rear Door">Left Rear Door</option>
+                            <option value="Right Rear Door">Right Rear Door</option>
+                            <option value="Trunk/Deck Lid">Trunk/Deck Lid</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label>Dent Count (1-100) *</label>
+                        <input type="number" class="p-count" min="1" max="100" required placeholder="1-100">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <label>Average Size *</label>
+                        <select class="p-size" required>
+                            <option value="Small" selected>Small</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Large">Large</option>
+                            <option value="Oversized">Oversized</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label>Severity *</label>
+                        <select class="p-severity" required>
+                            <option value="Light">Light</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Heavy" selected>Heavy</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="panel-section">
+                <legend>Panel Section 3</legend>
+                <div class="row">
+                    <div class="col" style="flex: 2;">
+                        <label>Panel Target *</label>
+                        <select class="p-name" required>
+                            <option value="Hood">Hood</option>
+                            <option value="Roof">Roof</option>
+                            <option value="Left Front Door">Left Front Door</option>
+                            <option value="Right Front Door">Right Front Door</option>
+                            <option value="Left Rear Door">Left Rear Door</option>
+                            <option value="Right Rear Door">Right Rear Door</option>
+                            <option value="Trunk/Deck Lid" selected>Trunk/Deck Lid</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label>Dent Count (1-100) *</label>
+                        <input type="number" class="p-count" min="1" max="100" required placeholder="1-100">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <label>Average Size *</label>
+                        <select class="p-size" required>
+                            <option value="Small">Small</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Large">Large</option>
+                            <option value="Oversized">Oversized</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label>Severity *</label>
+                        <select class="p-severity" required>
+                            <option value="Light">Light</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Heavy">Heavy</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <button type="submit">Submit Damage Report</button>
+        </form>
+
+        <div id="summaryBox" class="summary-zone">
+            <h2>Report Generated Successfully!</h2>
+            <p style="color: #0369a1; font-weight: bold; margin-bottom: 10px;">✓ Form submission intercepted (No server
+                required)</p>
+            <p><strong>JSON Structure Output:</strong></p>
+            <pre><code id="jsonDump"></code></pre>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('pdrForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const outputData = {
+                vehicle: {
+                    year: document.getElementById('v-year').value,
+                    make: document.getElementById('v-make').value,
+                    model: document.getElementById('v-model').value,
+                    color: document.getElementById('v-color').value
+                },
+                panels: []
+            };
+
+            const vinVal = document.getElementById('v-vin').value.trim();
+            if (vinVal) {
+                outputData.vehicle.vin = vinVal;
+            }
+
+            document.querySelectorAll('.panel-section').forEach(section => {
+                outputData.panels.push({
+                    name: section.querySelector('.p-name').value,
+                    dentCount: parseInt(section.querySelector('.p-count').value, 10),
+                    dentSize: section.querySelector('.p-size').value,
+                    severity: section.querySelector('.p-severity').value
+                });
+            });
+
+
+            document.getElementById('jsonDump').textContent = JSON.stringify(outputData, null, 4);
+
+            const summaryCard = document.getElementById('summaryBox');
+            summaryCard.style.display = 'block';
+            summaryCard.scrollIntoView({ behavior: 'smooth' });
+
+
+            try {
+                const response = await fetch('http://localhost:3000/api/reports', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(outputData)
+                });
+
+                if (response.ok) {
+                    console.log("✓ Server received data successfully.");
+                } else {
+                    console.warn("⚠️ Server responded with error status:", response.status);
+                }
+            } catch (networkError) {
+                console.log("ℹ️ Localhost server offline. Staging preview data on screen successfully.");
+            }
+        });
+    </script>
+
+</body>
+
+</html>
